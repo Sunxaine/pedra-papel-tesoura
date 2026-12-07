@@ -1,66 +1,120 @@
-// Assignment
-// Focus on the task at hand
-// When making interactive projects, like this one, you might be tempted to add more features, improve interactivity, user experience, design and styling of your website, and so on.
 
-// We recommend not doing that, and saving this effort for your portfolio projects. For more information, read “Strategically building your portfolio” from “Becoming a TOP Success Story”.
+/*  
+// plano geral:
+    rock paper scissors 
+      primeiro, o uruário irá escrever "pedra" ou "papel" ou "tesoura"
+        processar a entrada
+      a maquina vao 'escolher' 'aleatoriamente' uma opção 
+      comparar as duas respostas e devinir o vencedor do round 
+      mostrar a pontuação atual dos jogadores
+      repetir esse processo ate que algum dos dois chegue a 5 pontos.  
 
-// Remember to commit early and often! To refresh your memory, check out the commit messages lesson.
+// pseudocode 
+   //criando em linguagem natural, o funcionamento do codigo
 
-// Step 1: Setup the project structure
-// Create a new Git repository for your project.
-// Create a blank HTML document with a script tag.
-// Check if JavaScript is linked correctly:
-// Write console.log("Hello World") in JavaScript.
-// Check if “Hello World” is logged in the browser console once you open your webpage.
-// It’s best practice to link to an external JavaScript file inside this script tag. Using an external JavaScript file keeps your HTML file clean and organized.
+//inicio 
+// considerando o uso de variáveis glovbais**
 
-// You don’t have to write additional code in the HTML file. This game is played entirely via the console.
 
-// Step 2: Write the logic to get the computer choice
-// Your game will be played against the computer. You will write a function that randomly returns “rock”, “paper” or “scissors”.
 
-// Create a new function named getComputerChoice.
-// Write the code so that getComputerChoice will randomly return one of the following string values: “rock”, “paper” or “scissors”.
-// Hint: The Math.random method returns a random number that’s greater than or equal to 0 and less than 1. Think about how you can use this to conditionally return one of the multiple choices.
-// Note: Some learners might think that arrays are necessary for this problem, but they aren’t. If you’re unfamiliar with arrays, don’t worry - they’ll be covered later in the curriculum.
-// Test that your function returns what you expect using console.log or the browser developer tools before advancing to the next step.
-// Step 3: Write the logic to get the human choice
-// Your game will be played by a human player. You will write a function that takes the user choice and returns it.
 
-// Create a new function named getHumanChoice.
-// Write the code so that getHumanChoice will return one of the valid choices depending on what the user inputs.
-// Hint: Use the prompt method to get the user’s input.
-// You do not need to handle reprompting if the user enters an invalid input, as that would require things we will teach later. For now, just assume the user will always enter a valid choice.
-// Test what your function returns by using console.log.
-// Step 4: Declare the players score variables
-// Your game will keep track of the players score. You will write variables to keep track of the players score.
+  entradaUsr(){
+    resposta = input("escreva uma das três opções para jogar:pedra, papel ou tesoura")
+    return resposta; 
+  }
+  entradaMaq(){
+    lista["pedra","papel","tesoura"]
+    escolha = escolhaAleatoria(lista)
+    return escolha;
+    }
+    
+  jogarRodada(jogador1, jogador2){
+    se (jogador1 == jogador2){return "Empate. Jogue Novamente"}
+    
+    se(jogador1 == "pedra" e jogador2 =="tesoura"
+    ou jogador1 == "papel" e jogador2 == "pedra"
+    ou jogador1 == "tesoura" e jogador2 =="papel"){
+      escoreUsr += 1
+      retunr "placar: "escoreUsr "x" escoreMaq 
+      }
+      
+      se(jogador2 == "pedra" e jogador1 =="tesoura"
+      ou jogador2 == "papel" e jogador1 == "pedra"
+      ou jogador2 == "tesoura" e jogador1 =="papel") 
+    {
+      escoreMaq +=1
+      retunr "placar: (você)" escoreUsr "x" escoreMaq "(Maquina)" 
+    }
 
-// Create two new variables named humanScore and computerScore in the global scope.
-// Initialize those variables with the value of 0.
-// Step 5: Write the logic to play a single round
-// Your game will be played round by round. You will write a function that takes the human and computer player choices as arguments, plays a single round, increments the round winner’s score and logs a winner announcement.
+  defina escoreUsr, escoreMaq = 0;
+  enquanto escoreUsr !=5 ou escoreMaq !=5;
+    jogarRodada(entradaUsr(), entradaMaq())
 
-// Create a new function named playRound.
-// Define two parameters for playRound: humanChoice and computerChoice. Use these two parameters to take the human and computer choices as arguments.
-// Make your function’s humanChoice parameter case-insensitive so that players can input “rock”, “ROCK”, “RocK”, or other variations.
-// Write the code for your playRound function to console.log a string value representing the round winner, such as: “You lose! Paper beats Rock”.
-// Increment the humanScore or computerScore variable based on the round winner.
-// Example code:
+//fim
 
-// function playRound(humanChoice, computerChoice) {
-//   // your code here!
-// }
+sobre a parte escolha=aleatório(lista)
+para fazermos uma aplicação pratica, decidi usar o switch, Math.floor(arredonda para baixo) Math.random()
 
-// const humanSelection = getHumanChoice();
-// const computerSelection = getComputerChoice();
+//inicio
+let numeroAleatorio = Math.floor(Match.random() * 3)
 
-// playRound(humanSelection, computerSelection);
-// Step 6: Write the logic to play the entire game
-// Your game will play 5 rounds. You will write a function named playGame that calls playRound to play 5 rounds, keeps track of the scores and declares a winner at the end.
+switch(numeroAleatorio){
+    case 0:
+      return "pedra";
+    case 1:
+      return "papel";
+    case 2:
+      return "tesoura";
+}
+//fim
+      
+*/
 
-// Create a new function named playGame.
-// Move your playRound function and score variables so that they’re declared inside of the new playGame function
-// Play 5 rounds by calling playRound 5 times.
-// Hint: When you assign a function call to a variable, the return value of that function is assigned to the variable. Accessing the variable afterward will only provide the assigned value; it doesn’t recall the function. You need to recall the choice functions to get new choices for each round.
-// Re-work your previous functions or create more helper functions if necessary. Specifically, you may want to change the return values to something more useful.
-// If you already know about loops, you can use them. If not, don’t worry! Loops will be covered in the next lesson.
+let rodadasTotal = 0;
+let vitoriasUsr = 0;
+let vitoriasMaq = 0;
+
+function respostaAleatoria(){
+  let resposta = Math.floor(Math.random() * 3 ) 
+
+    switch(resposta){
+      case 0: return "pedra";
+      case 1: return "papel";
+      case 2: return "tesoura";
+    }
+  }
+
+function entradaUsr(){
+  let resposta = prompt("Por favor, escolha entre: Papel, Tesoura, Pedra\n(use o console para ver os resultados)");
+  resposta = resposta.trim().toLowerCase()
+  return resposta;
+}
+
+function entradaMaq(){
+  let resposta = respostaAleatoria();
+  return resposta;
+}
+
+function jogarRodada(jogador1, jogador2){
+  rodadasTotal +=1;
+  console.log('Round atual: ${rodadasTotal}');
+  console.log('jogadas da rodada: (você) ${jogador1}x${jogador2} (Maquina)');
+
+  if (jogador1 === jogador2){return"Empate. Jogue novamente.";}
+
+  if(
+    (jogador1 === "pedra"   &&  jogador2 ==="tesoura")||
+    (jogador1 === "papel"   &&  jogador2 ==="pedra")  ||
+    (jogador1 === "tesoura" &&  jogador2 ==="papel")
+    ) {
+    vitoriasUsr += 1;
+    return 'vitória!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}';
+  } else {
+    vitoriasMaq += 1;
+    return 'Derrota!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}';
+  }
+}
+
+while(vitoriasUsr < 5 && vitoriasMaq < 5){
+  console.log(jogarRodada(entradaUsr(), entradaMaq()));
+}
