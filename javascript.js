@@ -97,8 +97,8 @@ function entradaMaq(){
 
 function jogarRodada(jogador1, jogador2){
   rodadasTotal +=1;
-  console.log('Round atual: ${rodadasTotal}');
-  console.log('jogadas da rodada: (você) ${jogador1}x${jogador2} (Maquina)');
+  console.log(`Round atual: ${rodadasTotal}`);
+  console.log(`jogadas da rodada: (você) ${jogador1}x${jogador2} (Maquina)`);
 
   if (jogador1 === jogador2){return"Empate. Jogue novamente.";}
 
@@ -108,10 +108,10 @@ function jogarRodada(jogador1, jogador2){
     (jogador1 === "tesoura" &&  jogador2 ==="papel")
     ) {
     vitoriasUsr += 1;
-    return 'vitória!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}';
+    return `vitória!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}`;
   } else {
     vitoriasMaq += 1;
-    return 'Derrota!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}';
+    return `Derrota!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}`;
   }
 }
 
