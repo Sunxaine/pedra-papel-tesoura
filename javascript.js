@@ -69,44 +69,48 @@ switch(numeroAleatorio){
 //fim
       
 */
-
 let rodadasTotal = 0;
 let vitoriasUsr = 0;
 let vitoriasMaq = 0;
 
-function respostaAleatoria(){
-  let resposta = Math.floor(Math.random() * 3 ) 
+function respostaAleatoria() {
+  let resposta = Math.floor(Math.random() * 3);
 
-    switch(resposta){
-      case 0: return "pedra";
-      case 1: return "papel";
-      case 2: return "tesoura";
-    }
+  switch (resposta) {
+    case 0:
+      return "pedra";
+    case 1:
+      return "papel";
+    case 2:
+      return "tesoura";
   }
+}
 
-function entradaUsr(){
+function entradaUsr() {
   let resposta = prompt("Por favor, escolha entre: Papel, Tesoura, Pedra\n(use o console para ver os resultados)");
-  resposta = resposta.trim().toLowerCase()
+  resposta = resposta.trim().toLowerCase();
   return resposta;
 }
 
-function entradaMaq(){
+function entradaMaq() {
   let resposta = respostaAleatoria();
   return resposta;
 }
 
-function jogarRodada(jogador1, jogador2){
-  rodadasTotal +=1;
+function jogarRodada(jogador1, jogador2) {
+  rodadasTotal += 1;
   console.log(`Round atual: ${rodadasTotal}`);
   console.log(`jogadas da rodada: (você) ${jogador1}x${jogador2} (Maquina)`);
 
-  if (jogador1 === jogador2){return"Empate. Jogue novamente.";}
+  if (jogador1 === jogador2) {
+    return "Empate. Jogue novamente.";
+  }
 
-  if(
-    (jogador1 === "pedra"   &&  jogador2 ==="tesoura")||
-    (jogador1 === "papel"   &&  jogador2 ==="pedra")  ||
-    (jogador1 === "tesoura" &&  jogador2 ==="papel")
-    ) {
+  if (
+    (jogador1 === "pedra" && jogador2 === "tesoura") ||
+    (jogador1 === "papel" && jogador2 === "pedra") ||
+    (jogador1 === "tesoura" && jogador2 === "papel")
+  ) {
     vitoriasUsr += 1;
     return `vitória!\n Placar Atual:${vitoriasUsr}x${vitoriasMaq}`;
   } else {
@@ -115,6 +119,6 @@ function jogarRodada(jogador1, jogador2){
   }
 }
 
-while(vitoriasUsr < 5 && vitoriasMaq < 5){
+while (vitoriasUsr < 5 && vitoriasMaq < 5) {
   console.log(jogarRodada(entradaUsr(), entradaMaq()));
 }
