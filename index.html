@@ -8,9 +8,23 @@
     <body>
         <script src="javascript.js"></script> 
         <h1>Pedra, Papel ou Tesoura!</h1>
-        <p>Deve aparacer um pop-up perguntando sua escolha da rodada.</p>
-        <p>Caso nada apareça, aperte F5 na página.</p>
+
+        <h2>como o jogo funciona:</h2>
+     
+        <p>papel ganha de pedra.</p>
+        <p>pedra ganha de tesoura.</p>
+        <p>tesoura ganha de papel.</p>
         
-        <p>Para acompanhar os resultados, use o modo desenvolvedor e entre na aba "Console".</p>
+        <p>dois resultados idênticos resultam em empate.</p>
+        
+        <p>Boa sorte!</p>
+
+        <button onclick="entradaUsr(this)" >Pedra</button>
+        <button onclick="entradaUsr(this)" >Papel</button>
+        <button onclick="entradaUsr(this)" >Tesoura</button>
+
+        <p>O placar está: </p>
+        <p>(você) <span id="placarJogador">0</span>x<span id="placarMaquina">0</span> (maquina)</p>
+        <p>Resultado da ultima rodada: <span id="resultado"></span> </p>
     </body>
 </html>
